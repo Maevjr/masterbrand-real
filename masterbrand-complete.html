@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MasterBrand - Черен Петък Специална Оферта</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #1a1a1a; background-color: #ffffff; overflow-x: hidden; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .black-friday-badge { position: fixed; top: 20px; right: 20px; background: linear-gradient(135deg, #ff0000 0%, #cc0000 100%); color: #ffffff; padding: 12px 24px; border-radius: 50px; font-weight: 900; font-size: 14px; text-transform: uppercase; letter-spacing: 0.1em; z-index: 1000; box-shadow: 0 8px 24px rgba(255, 0, 0, 0.4); animation: pulseGlow 2s ease-in-out infinite; border: 2px solid #ffffff; }
+        @keyframes pulseGlow { 0%, 100% { box-shadow: 0 8px 24px rgba(255, 0, 0, 0.4); transform: scale(1); } 50% { box-shadow: 0 12px 32px rgba(255, 0, 0, 0.6); transform: scale(1.05); } }
+        .hero { background: linear-gradient(135deg, #000000 0%, #1a1a1a 50%, #2d1b0e 100%); color: #ffffff; padding: 120px 20px 100px; text-align: center; position: relative; overflow: hidden; min-height: 100vh; display: flex; align-items: center; }
+        .hero::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(circle at 20% 50%, rgba(255, 0, 0, 0.15) 0%, transparent 50%), radial-gradient(circle at 80% 80%, rgba(255, 107, 0, 0.1) 0%, transparent 50%); pointer-events: none; animation: pulse 4s ease-in-out infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.8; } }
+        #particles-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; }
+        .hero-logo { width: 250px; height: 250px; margin: 0 auto 40px; position: relative; z-index: 3; animation: floatLogo 3s ease-in-out infinite; border-radius: 50%; background: radial-gradient(circle, rgba(255, 0, 0, 0.3) 0%, rgba(255, 0, 0, 0.1) 50%, transparent 100%); padding: 30px; box-shadow: 0 0 60px rgba(255, 0, 0, 0.4); }
+        @keyframes floatLogo { 0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); } 50% { transform: translateY(-25px) rotate(5deg) scale(1.05); } }
+        .hero-logo img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 0 40px rgba(255, 0, 0, 0.6)) brightness(1.1); }
+        .hero-content { max-width: 900px; margin: 0 auto; position: relative; z-index: 2; animation: fadeInUp 1s ease-out; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        .black-friday-header { display: inline-block; padding: 12px 32px; background: linear-gradient(135deg, #ff0000 0%, #cc0000 100%); border: 2px solid rgba(255, 255, 255, 0.3); border-radius: 50px; font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 32px; color: #ffffff; box-shadow: 0 8px 24px rgba(255, 0, 0, 0.5); animation: glowRed 2s ease-in-out infinite; }
+        @keyframes glowRed { 0%, 100% { box-shadow: 0 8px 24px rgba(255, 0, 0, 0.5); } 50% { box-shadow: 0 12px 36px rgba(255, 0, 0, 0.7); } }
+        .hero-title { font-size: clamp(42px, 7vw, 80px); font-weight: 900; margin-bottom: 28px; letter-spacing: -0.04em; line-height: 1.1; color: #ffffff; text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3); }
+        .hero-title .brand-name { background: linear-gradient(135deg, #ff0000 0%, #ff3333 50%, #ff6666 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; display: inline-block; animation: gradientShift 3s ease infinite; }
+        @keyframes gradientShift { 0%, 100% { filter: hue-rotate(0deg); } 50% { filter: hue-rotate(10deg); } }
+        .event-date { font-size: clamp(14px, 2vw, 18px); font-weight: 600; letter-spacing: 0.15em; margin-bottom: 36px; color: #ff6b00; text-transform: uppercase; }
+        .hero-subtitle { font-size: clamp(24px, 4vw, 42px); font-weight: 700; margin-bottom: 28px; line-height: 1.3; max-width: 900px; margin-left: auto; margin-right: auto; color: #ffffff; }
+        .hero-description { font-size: clamp(16px, 2vw, 22px); margin-bottom: 52px; opacity: 0.95; line-height: 1.7; color: #ffffff; }
+        .cta-button { display: inline-block; padding: 24px 64px; font-size: 18px; font-weight: 700; text-decoration: none; text-transform: uppercase; letter-spacing: 0.1em; border-radius: 14px; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); cursor: pointer; border: none; font-family: inherit; position: relative; overflow: hidden; }
+        .cta-button::before { content: ''; position: absolute; top: 50%; left: 50%; width: 0; height: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.3); transform: translate(-50%, -50%); transition: width 0.6s, height 0.6s; }
+        .cta-button:hover::before { width: 300px; height: 300px; }
+        .cta-button.primary { background: linear-gradient(135deg, #ff0000 0%, #ff3333 50%, #ff0000 100%); background-size: 200% 200%; color: #ffffff; box-shadow: 0 12px 36px rgba(255, 0, 0, 0.5), 0 0 0 0 rgba(255, 0, 0, 0.7); animation: gradientMove 3s ease infinite; }
+        @keyframes gradientMove { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        .cta-button.primary:hover { transform: translateY(-8px) scale(1.08); box-shadow: 0 18px 48px rgba(255, 0, 0, 0.6), 0 0 0 10px rgba(255, 0, 0, 0.15); }
+        .cta-button.secondary { background-color: #ffffff; color: #000000; border: 2px solid #000000; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15); }
+        .cta-button.secondary:hover { background-color: #000000; color: #ffffff; transform: translateY(-6px) scale(1.05); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3); }
+        .section-title { font-size: clamp(36px, 5vw, 56px); font-weight: 900; text-align: center; margin-bottom: 90px; line-height: 1.2; color: #1a1a1a; letter-spacing: -0.02em; position: relative; }
+        .section-title::after { content: ''; position: absolute; bottom: -20px; left: 50%; transform: translateX(-50%); width: 80px; height: 4px; background: linear-gradient(90deg, transparent, #ff0000, transparent); border-radius: 2px; }
+        .programs-section, .stack-section, .testimonials-section, .features-section, .benefits-section, .faq-section, .stats-section, .process-section, .comparison-section { padding: 140px 20px; }
+        .programs-section { background: linear-gradient(180deg, #ffffff 0%, #fafafa 100%); }
+        .programs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 36px; margin-bottom: 70px; }
+        .program-card { background-color: #ffffff; border: 2px solid #e0e0e0; border-radius: 20px; padding: 36px; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); display: flex; flex-direction: column; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06); position: relative; overflow: hidden; }
+        .program-card::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255, 0, 0, 0.1), transparent); transition: left 0.6s; }
+        .program-card:hover::before { left: 100%; }
+        .program-card:hover { transform: translateY(-12px) scale(1.02); box-shadow: 0 20px 60px rgba(255, 0, 0, 0.25); border-color: #ff0000; }
+        .program-image { width: 100%; aspect-ratio: 16/9; margin-bottom: 24px; border-radius: 16px; overflow: hidden; background: linear-gradient(135deg, #f0f0f0 0%, #e0e0e0 100%); position: relative; }
+        .image-placeholder { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%); color: #666666; font-size: 15px; font-weight: 600; text-align: center; padding: 20px; }
+        .program-category { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.15em; color: #ff0000; margin-bottom: 12px; display: inline-block; padding: 6px 14px; background: rgba(255, 0, 0, 0.1); border-radius: 6px; }
+        .program-name { font-size: 26px; font-weight: 800; margin-bottom: 16px; color: #1a1a1a; line-height: 1.3; transition: color 0.3s; }
+        .program-card:hover .program-name { color: #ff0000; }
+        .program-description { font-size: 16px; color: #666666; margin-bottom: 24px; line-height: 1.7; flex-grow: 1; }
+        .program-meta { display: flex; gap: 24px; font-size: 14px; color: #666666; padding-top: 24px; border-top: 2px solid #f0f0f0; font-weight: 500; }
+        .countdown-section { padding: 120px 20px; background: linear-gradient(135deg, #000000 0%, #1a1a1a 50%, #2d1b0e 100%); color: #ffffff; text-align: center; position: relative; overflow: hidden; }
+        .countdown-label { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.2em; margin-bottom: 50px; color: #ff6b00; position: relative; z-index: 2; }
+        .countdown-timer { display: flex; justify-content: center; gap: 28px; margin-bottom: 60px; flex-wrap: wrap; position: relative; z-index: 2; }
+        .countdown-item { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 36px; background: rgba(255, 255, 255, 0.08); border-radius: 20px; border: 2px solid rgba(255, 255, 255, 0.15); min-width: 130px; transition: all 0.4s; backdrop-filter: blur(10px); }
+        .countdown-item:hover { background: rgba(255, 255, 255, 0.12); transform: translateY(-8px) scale(1.05); border-color: #ff0000; box-shadow: 0 15px 40px rgba(255, 0, 0, 0.3); }
+        .countdown-value { font-size: clamp(48px, 8vw, 84px); font-weight: 900; line-height: 1; color: #ffffff; text-shadow: 0 4px 20px rgba(255, 0, 0, 0.5); }
+        .pricing-section { padding: 140px 20px; background: linear-gradient(180deg, #fafafa 0%, #ffffff 100%); text-align: center; }
+        .pricing-card { background: linear-gradient(135deg, #ffffff 0%, #fafafa 100%); border: 3px solid #e0e0e0; border-radius: 28px; padding: 56px; text-align: left; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1); transition: all 0.4s; position: relative; overflow: hidden; }
+        .pricing-card:hover { transform: translateY(-12px) scale(1.02); box-shadow: 0 20px 60px rgba(255, 0, 0, 0.2); border-color: #ff0000; }
+        .black-friday-sticker { position: absolute; top: -15px; right: -15px; background: linear-gradient(135deg, #ff0000 0%, #cc0000 100%); color: #ffffff; padding: 12px 20px; border-radius: 50px; font-weight: 900; font-size: 14px; text-transform: uppercase; transform: rotate(12deg); z-index: 10; animation: wiggle 2s ease-in-out infinite; }
+        @keyframes wiggle { 0%, 100% { transform: rotate(12deg); } 50% { transform: rotate(15deg); } }
+        .price-value-large { font-size: 64px; font-weight: 900; color: #ff0000; display: block; margin-bottom: 12px; animation: pulse 2s ease-in-out infinite; }
+        .testimonial-card { background: #ffffff; border: 2px solid #e0e0e0; border-radius: 20px; padding: 40px; margin-bottom: 32px; transition: all 0.4s; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06); }
+        .testimonial-card:hover { transform: translateY(-8px); box-shadow: 0 20px 60px rgba(255, 0, 0, 0.15); border-color: #ff0000; }
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 32px; }
+        .feature-item { background: #ffffff; border: 2px solid #e0e0e0; border-radius: 16px; padding: 36px; text-align: center; transition: all 0.4s; }
+        .feature-item:hover { transform: translateY(-8px); border-color: #ff0000; box-shadow: 0 12px 32px rgba(255, 0, 0, 0.1); }
+        .faq-item { background: #ffffff; border: 2px solid #e0e0e0; border-radius: 16px; padding: 28px; margin-bottom: 20px; transition: all 0.3s; cursor: pointer; }
+        .faq-item:hover { border-color: #ff0000; box-shadow: 0 4px 12px rgba(255, 0, 0, 0.1); transform: translateX(8px); }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px; }
+        .stat-item { text-align: center; padding: 40px; background: linear-gradient(135deg, #ffffff 0%, #fafafa 100%); border-radius: 20px; border: 2px solid #e0e0e0; transition: all 0.4s; }
+        .stat-item:hover { transform: translateY(-8px); border-color: #ff0000; box-shadow: 0 12px 32px rgba(255, 0, 0, 0.1); }
+        .stat-number { font-size: 48px; font-weight: 900; color: #ff0000; margin-bottom: 12px; }
+        .stat-label { font-size: 16px; color: #666666; font-weight: 600; }
+        @media (max-width: 768px) { .hero { padding: 100px 20px 80px; min-height: auto; } .programs-grid, .features-grid, .stats-grid { grid-template-columns: 1fr; } .black-friday-badge { position: relative; top: 0; right: 0; margin: 20px auto; display: block; width: fit-content; } .hero-logo { width: 180px; height: 180px; } }
+    </style>
+</head>
+<body>
+    <div class="black-friday-badge">🔥 Черен Петък 🔥</div>
+    <section class="hero">
+        <canvas id="particles-canvas"></canvas>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-logo"><img src="logo.png" alt="MasterBrand Logo" onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=\'width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:48px;color:#ff0000;font-weight:900;\'>🚀</div>';"></div>
+                <div class="black-friday-header">⚡ СПЕЦИАЛНА ОФЕРТА - ЧЕРЕН ПЕТЪК ⚡</div>
+                <h1 class="hero-title">Създай Своята <span class="brand-name">MasterBrand</span> E-Commerce Империя</h1>
+                <div class="event-date">НЕДЕЛЯ, 23 НОЕМВРИ, В 12:00 ЧАСА</div>
+                <h2 class="hero-subtitle">Получи Достъп За Цял Живот До 10+ Програми За Изграждане На E-Commerce Бранд В MasterBrand За По-малко От Това, Което Повечето Хора Плащат За Един Курс</h2>
+                <p class="hero-description">Ще имаш по-малко от 72 часа да получиш MasterBrand на най-ниската цена някога в неделя, 23 ноември, в 12:00 часа, във WhatsApp групата.</p>
+                <a href="offer.html" class="cta-button primary">ПРИСЪЕДИНИ СЕ КЪМ WHATSAPP ГРУПАТА</a>
+            </div>
+        </div>
+    </section>    <section class="programs-section">
+        <div class="container">
+            <h2 class="section-title">Ето Какво Получаваш В MasterBrand На Най-ниската Цена Някога:</h2>
+            <div class="programs-grid">
+                <div class="program-card">
+                    <div class="program-image"><div class="image-placeholder">Мастърство В Бранд Стратегия</div></div>
+                    <div class="program-category">Изграждане На Бранд</div>
+                    <h3 class="program-name">Мастърство В Бранд Стратегия</h3>
+                    <p class="program-description">Научи се как да създадеш мощен бранд, който резонира с целевата ти аудитория. Изгради бранд, който се откроява в претъпканото e-commerce пространство.</p>
+                    <div class="program-meta"><span>Продължителност: 12ч</span><span>52 Модула</span></div>
+                </div>
+                <div class="program-card">
+                    <div class="program-image"><div class="image-placeholder">Система За Лансиране На Продукти</div></div>
+                    <div class="program-category">Разработка На Продукти</div>
+                    <h3 class="program-name">Система За Лансиране На Продукти</h3>
+                    <p class="program-description">Открий доказаната система за лансиране на продукти, които се продават. От избора на продукт до деня на лансирането, овладей всяка стъпка от процеса.</p>
+                    <div class="program-meta"><span>Продължителност: 18ч</span><span>68 Модула</span></div>
+                </div>
+                <div class="program-card">
+                    <div class="program-image"><div class="image-placeholder">Мащабиране На E-Commerce</div></div>
+                    <div class="program-category">Мащабиране</div>
+                    <h3 class="program-name">Мащабиране На E-Commerce</h3>
+                    <p class="program-description">Научи точните стратегии, използвани от e-commerce брандове с 7 цифри. Мащабирай операциите си, автоматизирай системите си и изгради устойчив бизнес.</p>
+                    <div class="program-meta"><span>Продължителност: 20ч</span><span>75 Модула</span></div>
+                </div>
+                <div class="program-card">
+                    <div class="program-image"><div class="image-placeholder">Facebook & Instagram Реклами</div></div>
+                    <div class="program-category">Маркетинг</div>
+                    <h3 class="program-name">Facebook & Instagram Реклами</h3>
+                    <p class="program-description">Овладей изкуството на създаването на реклами, които конвертират. Научи се как да създаваш кампании, които мащабират и генерират резултати.</p>
+                    <div class="program-meta"><span>Продължителност: 15ч</span><span>60 Модула</span></div>
+                </div>
+                <div class="program-card">
+                    <div class="program-image"><div class="image-placeholder">Email Маркетинг Система</div></div>
+                    <div class="program-category">Маркетинг</div>
+                    <h3 class="program-name">Email Маркетинг Система</h3>
+                    <p class="program-description">Изгради мощна email маркетинг система, която конвертира лидеви в клиенти. Научи се как да създаваш автоматизирани воронки и да максимизираш продажбите.</p>
+                    <div class="program-meta"><span>Продължителност: 10ч</span><span>45 Модула</span></div>
+                </div>
+                <div class="program-card">
+                    <div class="program-image"><div class="image-placeholder">Конверсионна Оптимизация</div></div>
+                    <div class="program-category">E-Commerce</div>
+                    <h3 class="program-name">Конверсионна Оптимизация</h3>
+                    <p class="program-description">Научи се как да оптимизираш своя e-commerce магазин за максимални конверсии. От дизайна до checkout процеса, овладей всяка детайл.</p>
+                    <div class="program-meta"><span>Продължителност: 14ч</span><span>55 Модула</span></div>
+                </div>
+                <div class="program-card">
+                    <div class="program-image"><div class="image-placeholder">Управление На Инвентар</div></div>
+                    <div class="program-category">Операции</div>
+                    <h3 class="program-name">Управление На Инвентар</h3>
+                    <p class="program-description">Създай ефективни системи за управление на инвентар, които мащабират с твоя бизнес. Автоматизирай процесите и намали разходите.</p>
+                    <div class="program-meta"><span>Продължителност: 12ч</span><span>48 Модула</span></div>
+                </div>
+                <div class="program-card">
+                    <div class="program-image"><div class="image-placeholder">Клиентско Обслужване</div></div>
+                    <div class="program-category">Операции</div>
+                    <h3 class="program-name">Клиентско Обслужване</h3>
+                    <p class="program-description">Изгради система за обслужване на клиенти, която създава лоялност и увеличава повторните продажби. Научи се как да предоставяш превъзходен опит.</p>
+                    <div class="program-meta"><span>Продължителност: 8ч</span><span>35 Модула</span></div>
+                </div>
+                <div class="program-card">
+                    <div class="program-image"><div class="image-placeholder">Инфлуенсър Партньорства</div></div>
+                    <div class="program-category">Маркетинг</div>
+                    <h3 class="program-name">Инфлуенсър Партньорства</h3>
+                    <p class="program-description">Открий как да работиш с инфлуенсъри за растеж на бранда. Научи се как да идентифицираш правилните партньори и да създаваш успешни кампании.</p>
+                    <div class="program-meta"><span>Продължителност: 9ч</span><span>40 Модула</span></div>
+                </div>
+                <div class="program-card">
+                    <div class="program-image"><div class="image-placeholder">SEO И Органичен Трафик</div></div>
+                    <div class="program-category">Маркетинг</div>
+                    <h3 class="program-name">SEO И Органичен Трафик</h3>
+                    <p class="program-description">Овладей SEO стратегиите за дългосрочен органичен трафик. Научи се как да оптимизираш магазина си за търсачките и да увеличиш видимостта.</p>
+                    <div class="program-meta"><span>Продължителност: 16ч</span><span>65 Модула</span></div>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 70px;"><a href="offer.html" class="cta-button primary">ПОЛУЧИ ДОСТЪП ДО MASTERBRAND</a></div>
+        </div>
+    </section>    <section class="countdown-section">
+        <div class="container">
+            <h4 class="countdown-label">ТАЗИ ОФЕРТА ЩЕ БЪДЕ ДОСТЪПНА ЗА ПО-МАЛКО ОТ 72 ЧАСА В:</h4>
+            <div class="countdown-timer" id="countdown">
+                <div class="countdown-item"><span class="countdown-value" id="days">03</span><span style="font-size: 13px; font-weight: 700; text-transform: uppercase; opacity: 0.9;">Д</span></div>
+                <div class="countdown-item"><span class="countdown-value" id="hours">00</span><span style="font-size: 13px; font-weight: 700; text-transform: uppercase; opacity: 0.9;">Ч</span></div>
+                <div class="countdown-item"><span class="countdown-value" id="minutes">00</span><span style="font-size: 13px; font-weight: 700; text-transform: uppercase; opacity: 0.9;">М</span></div>
+                <div class="countdown-item"><span class="countdown-value" id="seconds">00</span><span style="font-size: 13px; font-weight: 700; text-transform: uppercase; opacity: 0.9;">С</span></div>
+            </div>
+            <div style="text-align: center;"><a href="offer.html" class="cta-button secondary">ЗАПОЧНИ СЕГА</a></div>
+        </div>
+    </section>    <section class="pricing-section">
+        <div class="container">
+            <h2 class="pricing-title">Изгради Своята E-Commerce Империя Без Да Разоряваш Банката</h2>
+            <p style="font-size: 20px; color: #666666; margin-bottom: 28px; max-width: 750px; margin-left: auto; margin-right: auto; line-height: 1.7;">Създадохме MasterBrand да бъде най-изчерпателната система за изграждане на e-commerce бранд, достъпна навсякъде, така че да можеш да започнеш пътуването си без масивна първоначална инвестиция…</p>
+            <p style="font-size: 22px; color: #1a1a1a; margin-bottom: 80px; font-weight: 700;">Ето защо ще получиш всичко необходимо за изграждане на успешен e-commerce бранд, само за:</p>
+            <div class="pricing-cards" style="max-width: 700px; margin: 0 auto;">
+                <div class="pricing-card" style="position: relative;">
+                    <div class="black-friday-sticker">ЧЕРЕН ПЕТЪК</div>
+                    <h3 style="font-size: 36px; font-weight: 900; margin-bottom: 28px;">MasterBrand Пълна Система</h3>
+                    <p style="font-size: 18px; color: #1a1a1a; margin-bottom: 20px; line-height: 1.7;">MasterBrand, с оригиналната цена, вече е най-изчерпателната програма за изграждане на e-commerce бранд, достъпна навсякъде.</p>
+                    <p style="font-size: 16px; color: #666666; margin-bottom: 40px; line-height: 1.7;">Но в неделя (23 ноември), ще имаш по-малко от 72 часа да я получиш на най-ниската цена някога, с ексклузивна отстъпка в нашата частна група.</p>
+                    <div style="margin-bottom: 40px; padding: 36px; background-color: #ffffff; border-radius: 20px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);">
+                        <div style="display: flex; justify-content: space-between; padding: 20px 0; border-bottom: 2px solid #f0f0f0;"><span style="font-size: 16px; color: #666666;">Оригинална Цена</span><span style="font-size: 22px; font-weight: 800;">3997 лв</span></div>
+                        <div style="text-align: center; padding-top: 28px; margin-top: 28px; border-top: 4px solid #ff0000;"><span class="price-value-large">2100 лв</span><span style="font-size: 15px; color: #666666;">Специална цена само за 72 часа</span></div>
+                    </div>
+                    <a href="offer.html" class="cta-button primary" style="width: 100%; text-align: center;">ПРИСЪЕДИНИ СЕ КЪМ ЧАСТНАТА ГРУПА</a>
+                </div>
+            </div>
+        </div>
+    </section>    <section class="testimonials-section" style="background: linear-gradient(180deg, #ffffff 0%, #f8f8f8 100%);">
+        <div class="container">
+            <h2 class="section-title">Какво Казват Нашите Ученици</h2>
+            <div class="programs-grid">
+                <div class="testimonial-card">
+                    <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 20px;">
+                        <div style="width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(135deg, #ff0000, #ff3333); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 18px;">ИП</div>
+                        <div><strong style="font-size: 18px;">Иван Петров</strong><br><span style="color: #666;">E-Commerce Предприемач</span></div>
+                    </div>
+                    <p style="font-size: 16px; line-height: 1.7; color: #666;">"MasterBrand напълно промени начина, по който правя бизнес. За 6 месеца увеличих приходите си с 300%. Системата е невероятна!"</p>
+                    <div style="margin-top: 20px; color: #ff0000; font-size: 24px;">★★★★★</div>
+                </div>
+                <div class="testimonial-card">
+                    <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 20px;">
+                        <div style="width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(135deg, #ff0000, #ff3333); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 18px;">МГ</div>
+                        <div><strong style="font-size: 18px;">Мария Георгиева</strong><br><span style="color: #666;">Бранд Създател</span></div>
+                    </div>
+                    <p style="font-size: 16px; line-height: 1.7; color: #666;">"Най-добрата инвестиция, която съм направила. Стъпка по стъпка система, която наистина работи. Препоръчвам на всеки!"</p>
+                    <div style="margin-top: 20px; color: #ff0000; font-size: 24px;">★★★★★</div>
+                </div>
+                <div class="testimonial-card">
+                    <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 20px;">
+                        <div style="width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(135deg, #ff0000, #ff3333); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 18px;">ДС</div>
+                        <div><strong style="font-size: 18px;">Димитър Стоянов</strong><br><span style="color: #666;">Маркетинг Експерт</span></div>
+                    </div>
+                    <p style="font-size: 16px; line-height: 1.7; color: #666;">"След MasterBrand успях да мащабирам бизнеса си до 7 цифри. Стратегиите са доказани и работят перфектно!"</p>
+                    <div style="margin-top: 20px; color: #ff0000; font-size: 24px;">★★★★★</div>
+                </div>
+                <div class="testimonial-card">
+                    <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 20px;">
+                        <div style="width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(135deg, #ff0000, #ff3333); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 18px;">АИ</div>
+                        <div><strong style="font-size: 18px;">Анна Иванова</strong><br><span style="color: #666;">E-Commerce Собственик</span></div>
+                    </div>
+                    <p style="font-size: 16px; line-height: 1.7; color: #666;">"Невероятна система! Всичко е обяснено ясно и стъпка по стъпка. За 3 месеца успях да стартирам успешен бизнес!"</p>
+                    <div style="margin-top: 20px; color: #ff0000; font-size: 24px;">★★★★★</div>
+                </div>
+                <div class="testimonial-card">
+                    <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 20px;">
+                        <div style="width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(135deg, #ff0000, #ff3333); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 18px;">ПД</div>
+                        <div><strong style="font-size: 18px;">Петър Димитров</strong><br><span style="color: #666;">Дигитален Маркетолог</span></div>
+                    </div>
+                    <p style="font-size: 16px; line-height: 1.7; color: #666;">"MasterBrand ми даде всички инструменти, от които се нуждаех. Сега имам успешен e-commerce бизнес, който расте всеки ден!"</p>
+                    <div style="margin-top: 20px; color: #ff0000; font-size: 24px;">★★★★★</div>
+                </div>
+                <div class="testimonial-card">
+                    <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 20px;">
+                        <div style="width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(135deg, #ff0000, #ff3333); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 18px;">СП</div>
+                        <div><strong style="font-size: 18px;">Стефания Петрова</strong><br><span style="color: #666;">Предприемач</span></div>
+                    </div>
+                    <p style="font-size: 16px; line-height: 1.7; color: #666;">"Препоръчвам MasterBrand на всеки, който иска да изгради успешен бранд. Системата е пълна и много добре структурирана!"</p>
+                    <div style="margin-top: 20px; color: #ff0000; font-size: 24px;">★★★★★</div>
+                </div>
+            </div>
+        </div>
+    </section>    <section class="features-section" style="background: linear-gradient(180deg, #f8f8f8 0%, #ffffff 100%);">
+        <div class="container">
+            <h2 class="section-title">Защо MasterBrand Е Различна</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div style="width: 80px; height: 80px; margin: 0 auto 24px; background: linear-gradient(135deg, #ff0000, #ff3333); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 36px;">🚀</div>
+                    <h3 style="font-size: 24px; font-weight: 800; margin-bottom: 16px;">Бързо Стартиране</h3>
+                    <p style="color: #666; line-height: 1.7;">Започни да изграждаш своя бранд още днес с нашите стъпка по стъпка ръководства.</p>
+                </div>
+                <div class="feature-item">
+                    <div style="width: 80px; height: 80px; margin: 0 auto 24px; background: linear-gradient(135deg, #ff0000, #ff3333); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 36px;">💎</div>
+                    <h3 style="font-size: 24px; font-weight: 800; margin-bottom: 16px;">Премиум Съдържание</h3>
+                    <p style="color: #666; line-height: 1.7;">Достъп до най-добрите стратегии и техники от индустрията.</p>
+                </div>
+                <div class="feature-item">
+                    <div style="width: 80px; height: 80px; margin: 0 auto 24px; background: linear-gradient(135deg, #ff0000, #ff3333); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 36px;">👥</div>
+                    <h3 style="font-size: 24px; font-weight: 800; margin-bottom: 16px;">Общност</h3>
+                    <p style="color: #666; line-height: 1.7;">Присъедини се към хиляди успешни предприемачи.</p>
+                </div>
+                <div class="feature-item">
+                    <div style="width: 80px; height: 80px; margin: 0 auto 24px; background: linear-gradient(135deg, #ff0000, #ff3333); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 36px;">🔄</div>
+                    <h3 style="font-size: 24px; font-weight: 800; margin-bottom: 16px;">Актуализации</h3>
+                    <p style="color: #666; line-height: 1.7;">Получавай редовни актуализации и нови модули без допълнителни такси.</p>
+                </div>
+                <div class="feature-item">
+                    <div style="width: 80px; height: 80px; margin: 0 auto 24px; background: linear-gradient(135deg, #ff0000, #ff3333); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 36px;">🎯</div>
+                    <h3 style="font-size: 24px; font-weight: 800; margin-bottom: 16px;">Резултати</h3>
+                    <p style="color: #666; line-height: 1.7;">Доказани резултати от хиляди успешни ученици по целия свят.</p>
+                </div>
+                <div class="feature-item">
+                    <div style="width: 80px; height: 80px; margin: 0 auto 24px; background: linear-gradient(135deg, #ff0000, #ff3333); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 36px;">⚡</div>
+                    <h3 style="font-size: 24px; font-weight: 800; margin-bottom: 16px;">Подкрепа</h3>
+                    <p style="color: #666; line-height: 1.7;">24/7 подкрепа от нашия екип и общността.</p>
+                </div>
+                <div class="feature-item">
+                    <div style="width: 80px; height: 80px; margin: 0 auto 24px; background: linear-gradient(135deg, #ff0000, #ff3333); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 36px;">📈</div>
+                    <h3 style="font-size: 24px; font-weight: 800; margin-bottom: 16px;">Мащабиране</h3>
+                    <p style="color: #666; line-height: 1.7;">Научи как да мащабираш бизнеса си ефективно.</p>
+                </div>
+                <div class="feature-item">
+                    <div style="width: 80px; height: 80px; margin: 0 auto 24px; background: linear-gradient(135deg, #ff0000, #ff3333); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 36px;">🎨</div>
+                    <h3 style="font-size: 24px; font-weight: 800; margin-bottom: 16px;">Бранд Дизайн</h3>
+                    <p style="color: #666; line-height: 1.7;">Създай професионален бранд дизайн, който се откроява.</p>
+                </div>
+                <div class="feature-item">
+                    <div style="width: 80px; height: 80px; margin: 0 auto 24px; background: linear-gradient(135deg, #ff0000, #ff3333); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 36px;">💰</div>
+                    <h3 style="font-size: 24px; font-weight: 800; margin-bottom: 16px;">Печалба</h3>
+                    <p style="color: #666; line-height: 1.7;">Увеличи печалбите си с доказани стратегии.</p>
+                </div>
+                <div class="feature-item">
+                    <div style="width: 80px; height: 80px; margin: 0 auto 24px; background: linear-gradient(135deg, #ff0000, #ff3333); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 36px;">🏆</div>
+                    <h3 style="font-size: 24px; font-weight: 800; margin-bottom: 16px;">Успех</h3>
+                    <p style="color: #666; line-height: 1.7;">Присъедини се към успешните предприемачи.</p>
+                </div>
+            </div>
+        </div>
+    </section>    <section class="benefits-section" style="background: linear-gradient(180deg, #ffffff 0%, #fafafa 100%);">
+        <div class="container">
+            <h2 class="section-title">Какво Ще Постигнеш С MasterBrand</h2>
+            <div style="max-width: 900px; margin: 0 auto;">
+                <div style="display: grid; gap: 24px;">
+                    <div style="background: #ffffff; border: 2px solid #e0e0e0; border-radius: 16px; padding: 32px; display: flex; align-items: start; gap: 24px; transition: all 0.3s;" onmouseover="this.style.transform='translateX(8px)'; this.style.borderColor='#ff0000';" onmouseout="this.style.transform='translateX(0)'; this.style.borderColor='#e0e0e0';">
+                        <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #ff0000, #ff3333); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; font-size: 24px; flex-shrink: 0;">✓</div>
+                        <div><h3 style="font-size: 22px; font-weight: 800; margin-bottom: 8px;">Изгради Мощен Бранд</h3><p style="color: #666; line-height: 1.7;">Създай разпознаваем и уважаван бранд, който резонира с твоята целева аудитория и се откроява на пазара.</p></div>
+                    </div>
+                    <div style="background: #ffffff; border: 2px solid #e0e0e0; border-radius: 16px; padding: 32px; display: flex; align-items: start; gap: 24px; transition: all 0.3s;" onmouseover="this.style.transform='translateX(8px)'; this.style.borderColor='#ff0000';" onmouseout="this.style.transform='translateX(0)'; this.style.borderColor='#e0e0e0';">
+                        <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #ff0000, #ff3333); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; font-size: 24px; flex-shrink: 0;">✓</div>
+                        <div><h3 style="font-size: 22px; font-weight: 800; margin-bottom: 8px;">Мащабирай До 7 Цифри</h3><p style="color: #666; line-height: 1.7;">Научи стратегиите, използвани от най-успешните e-commerce брандове за мащабиране на бизнеса.</p></div>
+                    </div>
+                    <div style="background: #ffffff; border: 2px solid #e0e0e0; border-radius: 16px; padding: 32px; display: flex; align-items: start; gap: 24px; transition: all 0.3s;" onmouseover="this.style.transform='translateX(8px)'; this.style.borderColor='#ff0000';" onmouseout="this.style.transform='translateX(0)'; this.style.borderColor='#e0e0e0';">
+                        <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #ff0000, #ff3333); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; font-size: 24px; flex-shrink: 0;">✓</div>
+                        <div><h3 style="font-size: 22px; font-weight: 800; margin-bottom: 8px;">Автоматизирай Операциите</h3><p style="color: #666; line-height: 1.7;">Изгради системи, които работят без твоето постоянно присъствие, позволявайки ти да се фокусираш върху растежа.</p></div>
+                    </div>
+                    <div style="background: #ffffff; border: 2px solid #e0e0e0; border-radius: 16px; padding: 32px; display: flex; align-items: start; gap: 24px; transition: all 0.3s;" onmouseover="this.style.transform='translateX(8px)'; this.style.borderColor='#ff0000';" onmouseout="this.style.transform='translateX(0)'; this.style.borderColor='#e0e0e0';">
+                        <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #ff0000, #ff3333); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; font-size: 24px; flex-shrink: 0;">✓</div>
+                        <div><h3 style="font-size: 22px; font-weight: 800; margin-bottom: 8px;">Увеличи Конверсиите</h3><p style="color: #666; line-height: 1.7;">Оптимизирай всеки аспект от своя e-commerce магазин за максимални продажби.</p></div>
+                    </div>
+                    <div style="background: #ffffff; border: 2px solid #e0e0e0; border-radius: 16px; padding: 32px; display: flex; align-items: start; gap: 24px; transition: all 0.3s;" onmouseover="this.style.transform='translateX(8px)'; this.style.borderColor='#ff0000';" onmouseout="this.style.transform='translateX(0)'; this.style.borderColor='#e0e0e0';">
+                        <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #ff0000, #ff3333); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; font-size: 24px; flex-shrink: 0;">✓</div>
+                        <div><h3 style="font-size: 22px; font-weight: 800; margin-bottom: 8px;">Намали Разходите</h3><p style="color: #666; line-height: 1.7;">Научи се как да оптимизираш разходите и да увеличиш маржовете на печалба.</p></div>
+                    </div>
+                    <div style="background: #ffffff; border: 2px solid #e0e0e0; border-radius: 16px; padding: 32px; display: flex; align-items: start; gap: 24px; transition: all 0.3s;" onmouseover="this.style.transform='translateX(8px)'; this.style.borderColor='#ff0000';" onmouseout="this.style.transform='translateX(0)'; this.style.borderColor='#e0e0e0';">
+                        <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #ff0000, #ff3333); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; font-size: 24px; flex-shrink: 0;">✓</div>
+                        <div><h3 style="font-size: 22px; font-weight: 800; margin-bottom: 8px;">Изгради Общност</h3><p style="color: #666; line-height: 1.7;">Създай лоялна общност от клиенти, които се връщат отново и отново.</p></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>    <section class="stats-section" style="background: linear-gradient(180deg, #fafafa 0%, #ffffff 100%);">
+        <div class="container">
+            <h2 class="section-title">MasterBrand В Числа</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">10,000+</div>
+                    <div class="stat-label">Успешни Ученици</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">300%</div>
+                    <div class="stat-label">Средно Увеличение На Приходите</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">7 Цифри</div>
+                    <div class="stat-label">Достигнати От Мнозина</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Подкрепа</div>
+                </div>
+            </div>
+        </div>
+    </section>    <section class="faq-section" style="background: linear-gradient(180deg, #fafafa 0%, #ffffff 100%);">
+        <div class="container">
+            <h2 class="section-title">Често Задавани Въпроси</h2>
+            <div style="max-width: 800px; margin: 0 auto;">
+                <div class="faq-item">
+                    <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 12px;">Какво включва MasterBrand?</h3>
+                    <p style="color: #666; line-height: 1.7;">MasterBrand включва пълна система за изграждане на e-commerce бранд: бранд стратегия, продукт разработка, маркетинг, мащабиране, автоматизация и много повече. Получаваш достъп до над 10 програми с общо над 500 модула обучение.</p>
+                </div>
+                <div class="faq-item">
+                    <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 12px;">За колко време имам достъп?</h3>
+                    <p style="color: #666; line-height: 1.7;">С тази специална оферта получаваш достъп за цял живот! Всички модули, актуализации и нови съдържания са включени. Няма допълнителни такси или скрити разходи.</p>
+                </div>
+                <div class="faq-item">
+                    <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 12px;">Подходящо ли е за начинаещи?</h3>
+                    <p style="color: #666; line-height: 1.7;">Абсолютно! Системата е проектирана да бъде разбираема за всеки, независимо от опита. Стъпка по стъпка ръководства ви водят през всеки процес, от основите до напредналите стратегии.</p>
+                </div>
+                <div class="faq-item">
+                    <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 12px;">Има ли гаранция?</h3>
+                    <p style="color: #666; line-height: 1.7;">Да! Предлагаме 30-дневна гаранция за връщане на парите. Ако не си доволен по някаква причина, връщаме ти пълната сума без въпроси.</p>
+                </div>
+                <div class="faq-item">
+                    <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 12px;">Кога започва обучението?</h3>
+                    <p style="color: #666; line-height: 1.7;">Веднага след покупката получаваш достъп до цялата платформа. Можеш да започнеш да учиш и да прилагаш стратегиите още днес!</p>
+                </div>
+                <div class="faq-item">
+                    <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 12px;">Има ли подкрепа?</h3>
+                    <p style="color: #666; line-height: 1.7;">Да! Имаш достъп до нашата общност от успешни предприемачи, както и до нашия екип за подкрепа. Отговаряме на всички въпроси и помагаме с изпълнението.</p>
+                </div>
+                <div class="faq-item">
+                    <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 12px;">Мога ли да споделя достъпа?</h3>
+                    <p style="color: #666; line-height: 1.7;">Не, всеки достъп е индивидуален и предназначен само за теб. Споделянето на достъп е забранено и може да доведе до прекратяване на акаунта.</p>
+                </div>
+                <div class="faq-item">
+                    <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 12px;">Какво се случва след покупката?</h3>
+                    <p style="color: #666; line-height: 1.7;">След покупката получаваш достъп до цялата платформа, както и до нашата частна група. Там ще получиш допълнителни ресурси и подкрепа от общността.</p>
+                </div>
+            </div>
+        </div>
+    </section>    <section style="padding: 140px 20px; background: linear-gradient(135deg, #000000 0%, #1a1a1a 50%, #2d1b0e 100%); text-align: center;">
+        <div class="container">
+            <h2 style="font-size: clamp(36px, 5vw, 56px); font-weight: 900; color: #ffffff; margin-bottom: 32px;">Готов Ли Си Да Започнеш?</h2>
+            <p style="font-size: 20px; color: #ffffff; opacity: 0.9; margin-bottom: 48px; max-width: 700px; margin-left: auto; margin-right: auto;">Присъедини се към хилядите успешни предприемачи, които вече изграждат своите e-commerce империи с MasterBrand.</p>
+            <a href="offer.html" class="cta-button primary">ПОЛУЧИ ДОСТЪП СЕГА</a>
+        </div>
+    </section>    <script>
+        (function() {
+            const canvas = document.getElementById('particles-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            const particles = [];
+            for (let i = 0; i < 150; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    radius: Math.random() * 2 + 1,
+                    speedX: (Math.random() - 0.5) * 0.5,
+                    speedY: (Math.random() - 0.5) * 0.5,
+                    opacity: Math.random() * 0.5 + 0.3
+                });
+            }
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => {
+                    p.x += p.speedX;
+                    p.y += p.speedY;
+                    if (p.x < 0 || p.x > canvas.width) p.speedX *= -1;
+                    if (p.y < 0 || p.y > canvas.height) p.speedY *= -1;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(255, 255, 255, ${p.opacity})`;
+                    ctx.fill();
+                });
+                requestAnimationFrame(animate);
+            }
+            animate();
+            function initCountdown() {
+                const targetDate = new Date(Date.now() + (72 * 60 * 60 * 1000));
+                const daysEl = document.getElementById('days');
+                const hoursEl = document.getElementById('hours');
+                const minutesEl = document.getElementById('minutes');
+                const secondsEl = document.getElementById('seconds');
+                function updateCountdown() {
+                    const now = new Date().getTime();
+                    const distance = targetDate.getTime() - now;
+                    if (distance < 0) {
+                        daysEl.textContent = '00';
+                        hoursEl.textContent = '00';
+                        minutesEl.textContent = '00';
+                        secondsEl.textContent = '00';
+                        return;
+                    }
+                    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+                    daysEl.textContent = String(days).padStart(2, '0');
+                    hoursEl.textContent = String(hours).padStart(2, '0');
+                    minutesEl.textContent = String(minutes).padStart(2, '0');
+                    secondsEl.textContent = String(seconds).padStart(2, '0');
+                }
+                updateCountdown();
+                setInterval(updateCountdown, 1000);
+            }
+            window.addEventListener('resize', () => {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            });
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initCountdown);
+            } else {
+                setTimeout(initCountdown, 100);
+            }
+        })();
+    </script>
+</body>
+</html>

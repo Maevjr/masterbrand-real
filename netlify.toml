@@ -1,0 +1,9 @@
+# Netlify Configuration
+[build]
+  publish = "."
+
+[[redirects]]
+  from = "/*"
+  to = "/masterbrand-complete.html"
+  status = 200
+

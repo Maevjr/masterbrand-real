@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Преглед На Регистрации - MasterBrand</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f5f5f5; padding: 40px 20px; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        h1 { font-size: 36px; font-weight: 900; margin-bottom: 12px; color: #1a1a1a; }
+        .subtitle { color: #666666; margin-bottom: 32px; }
+        .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 40px; }
+        .stat-card { background: white; padding: 24px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .stat-number { font-size: 32px; font-weight: 900; color: #ff0000; }
+        .stat-label { font-size: 14px; color: #666666; margin-top: 8px; }
+        .submissions-list { background: white; border-radius: 12px; padding: 32px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .submission-item { border-bottom: 1px solid #e0e0e0; padding: 24px 0; }
+        .submission-item:last-child { border-bottom: none; }
+        .submission-header { display: flex; justify-content: space-between; align-items: start; margin-bottom: 12px; }
+        .submission-name { font-size: 18px; font-weight: 700; color: #1a1a1a; }
+        .submission-time { font-size: 12px; color: #999999; }
+        .submission-details { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-top: 16px; }
+        .detail-item { }
+        .detail-label { font-size: 12px; color: #666666; text-transform: uppercase; font-weight: 600; margin-bottom: 4px; }
+        .detail-value { font-size: 14px; color: #1a1a1a; }
+        .empty-state { text-align: center; padding: 60px 20px; color: #666666; }
+        .btn { display: inline-block; padding: 12px 24px; background: #ff0000; color: white; text-decoration: none; border-radius: 8px; font-weight: 600; margin-top: 24px; }
+        .btn:hover { background: #cc0000; }
+        .clear-btn { background: #666666; margin-left: 12px; }
+        .clear-btn:hover { background: #444444; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Преглед На Регистрации</h1>
+        <p class="subtitle">Всички подадени регистрации (за тестване)</p>
+        
+        <div class="stats" id="stats">
+            <!-- Stats will be populated by JavaScript -->
+        </div>
+        
+        <div class="submissions-list">
+            <div id="submissionsContainer">
+                <!-- Submissions will be populated by JavaScript -->
+            </div>
+        </div>
+        
+        <a href="masterbrand-complete.html" class="btn">Назад Към Начало</a>
+        <button onclick="clearSubmissions()" class="btn clear-btn">Изчисти Всички</button>
+    </div>
+    
+    <script>
+        function loadSubmissions() {
+            const submissions = JSON.parse(localStorage.getItem('masterbrandSubmissions') || '[]');
+            
+            // Update stats
+            const statsHtml = `
+                <div class="stat-card">
+                    <div class="stat-number">${submissions.length}</div>
+                    <div class="stat-label">Общо Регистрации</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">${new Set(submissions.map(s => s.email)).size}</div>
+                    <div class="stat-label">Уникални Имейли</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">${submissions.filter(s => s.experience === 'beginner').length}</div>
+                    <div class="stat-label">Начинаещи</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">${submissions.filter(s => s.experience === 'advanced' || s.experience === 'expert').length}</div>
+                    <div class="stat-label">Напреднали</div>
+                </div>
+            `;
+            document.getElementById('stats').innerHTML = statsHtml;
+            
+            // Display submissions
+            if (submissions.length === 0) {
+                document.getElementById('submissionsContainer').innerHTML = `
+                    <div class="empty-state">
+                        <h3>Няма регистрации все още</h3>
+                        <p>Когато някой попълни формата, тук ще се появят данните.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Sort by newest first
+            submissions.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+            
+            const submissionsHtml = submissions.map(sub => {
+                const date = new Date(sub.timestamp);
+                const formattedDate = date.toLocaleString('bg-BG', {
+                    day: '2-digit',
+                    month: '2-digit',
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+                
+                return `
+                    <div class="submission-item">
+                        <div class="submission-header">
+                            <div class="submission-name">${sub.firstName} ${sub.lastName}</div>
+                            <div class="submission-time">${formattedDate}</div>
+                        </div>
+                        <div class="submission-details">
+                            <div class="detail-item">
+                                <div class="detail-label">Имейл</div>
+                                <div class="detail-value">${sub.email}</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Телефон</div>
+                                <div class="detail-value">${sub.phone || 'Не е посочен'}</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Опит</div>
+                                <div class="detail-value">${getExperienceLabel(sub.experience)}</div>
+                            </div>
+                            ${sub.address ? `
+                            <div class="detail-item">
+                                <div class="detail-label">Адрес</div>
+                                <div class="detail-value">${sub.address}</div>
+                            </div>
+                            ` : ''}
+                            ${sub.goals ? `
+                            <div class="detail-item" style="grid-column: 1 / -1;">
+                                <div class="detail-label">Цели</div>
+                                <div class="detail-value">${sub.goals}</div>
+                            </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            document.getElementById('submissionsContainer').innerHTML = submissionsHtml;
+        }
+        
+        function getExperienceLabel(exp) {
+            const labels = {
+                'beginner': 'Начинаещ',
+                'intermediate': 'Среден',
+                'advanced': 'Напреднал',
+                'expert': 'Експерт'
+            };
+            return labels[exp] || 'Не е посочен';
+        }
+        
+        function clearSubmissions() {
+            if (confirm('Сигурни ли сте, че искате да изтриете всички регистрации?')) {
+                localStorage.removeItem('masterbrandSubmissions');
+                loadSubmissions();
+                alert('Всички регистрации са изтрити!');
+            }
+        }
+        
+        // Load on page load
+        loadSubmissions();
+        
+        // Refresh every 5 seconds
+        setInterval(loadSubmissions, 5000);
+    </script>
+</body>
+</html>
+
